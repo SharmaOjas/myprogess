@@ -32,18 +32,50 @@
         <p class="mp-snapshot-date">Sample data · 5 Dec 2026, 6 PM IST</p>
       </header>
 
-      <!-- 2. ONE HIGHLIGHTED NEXT ACTION -->
-      <section class="mp-panel mp-next-panel" aria-labelledby="mp-next-heading">
-        <div class="mp-next-content">
-          <p class="mp-next-kicker">Next step</p>
-          <div class="mp-next-title-row">
-            <h2 id="mp-next-heading" class="mp-next-title">Finish the Greedy Algorithms worksheet</h2>
-            <span class="mp-status-pill mp-status-overdue">Overdue by 1 day</span>
+      <!-- 2. TOP OVERVIEW: ASSIGNMENT PROGRESS + GRADED SCORE & STUDY STREAK -->
+      <section class="mp-overview-grid" aria-label="Progress overview">
+        <div class="mp-panel mp-overview-main">
+          <h2 class="mp-section-title">Assignment progress · 75% complete</h2>
+
+          <figure class="mp-seg-block mp-overview-seg">
+            <div class="mp-seg-bar" role="img" aria-label="12 total assignments: 9 Completed, 2 In Progress, 1 Not Started">
+              <span class="mp-seg mp-seg-a-done"></span>
+              <span class="mp-seg mp-seg-a-prog"></span>
+              <span class="mp-seg mp-seg-a-todo"></span>
+            </div>
+            <figcaption class="mp-seg-legend">
+              <span class="mp-legend-item"><span class="mp-swatch mp-swatch-teal" aria-hidden="true"></span><strong>9</strong> Completed</span>
+              <span class="mp-legend-item"><span class="mp-swatch mp-swatch-blue" aria-hidden="true"></span><strong>2</strong> In Progress</span>
+              <span class="mp-legend-item"><span class="mp-swatch mp-swatch-slate" aria-hidden="true"></span><strong>1</strong> Not Started</span>
+            </figcaption>
+          </figure>
+
+          <p class="mp-remaining-callout">
+            <span class="mp-remaining-pill">3 remaining · 1 overdue · 1 due tomorrow</span>
+          </p>
+        </div>
+
+        <div class="mp-panel mp-overview-side">
+          <div class="mp-side-metric">
+            <p class="mp-summary-label">Graded score</p>
+            <p class="mp-summary-value">78%</p>
+            <p class="mp-summary-sub">7 graded · 2 awaiting grades</p>
           </div>
-          <p class="mp-next-meta">6 of 10 answered · 4 questions left</p>
-          <div class="mp-progress-track" role="img" aria-label="Worksheet question progress: 6 of 10 answered, 60%">
-            <span class="mp-progress-fill mp-fill-next"></span>
+          <div class="mp-side-metric">
+            <p class="mp-summary-label">Study streak</p>
+            <p class="mp-summary-value">4 days</p>
+            <p class="mp-summary-sub">Active 5 of the last 7 days</p>
           </div>
+        </div>
+      </section>
+
+      <!-- 3. CONCISE NEXT ACTION ROW (below overview) -->
+      <section class="mp-panel mp-next-row" aria-label="Next step">
+        <div class="mp-next-summary">
+          <span class="mp-next-kicker">Next step</span>
+          <p class="mp-next-line">
+            Greedy Algorithms · 4 questions left · <span class="mp-next-overdue">Overdue by 1 day</span>
+          </p>
         </div>
         <div class="mp-next-actions">
           <a class="mp-primary-btn" href="#mp-greedy-row">Review worksheet ↓</a>
@@ -51,26 +83,7 @@
         </div>
       </section>
 
-      <!-- 3. THREE SUMMARY METRICS IN ONE STRIP -->
-      <section class="mp-panel mp-summary-strip" aria-label="Key summary metrics">
-        <div class="mp-summary-col">
-          <p class="mp-summary-label">Assignments completed</p>
-          <p class="mp-summary-value">9 of 12</p>
-          <p class="mp-summary-sub">75%</p>
-        </div>
-        <div class="mp-summary-col">
-          <p class="mp-summary-label">Graded score</p>
-          <p class="mp-summary-value">78%</p>
-          <p class="mp-summary-sub">7 graded · 2 awaiting grades</p>
-        </div>
-        <div class="mp-summary-col">
-          <p class="mp-summary-label">Study streak</p>
-          <p class="mp-summary-value">4 days</p>
-          <p class="mp-summary-sub">Active 5 of the last 7 days</p>
-        </div>
-      </section>
-
-      <!-- 4. LINEAR REGRESSION (LEARNING PROGRESS & FEEDBACK) -->
+      <!-- 4. LINEAR REGRESSION (heading -> bars -> one short insight -> expandable details) -->
       <section class="mp-panel mp-learning-panel" aria-labelledby="mp-learning-heading">
         <div class="mp-panel-head">
           <h2 id="mp-learning-heading" class="mp-section-title">Linear Regression</h2>
@@ -81,6 +94,7 @@
           <!-- Left column: First-attempt accuracy -->
           <div class="mp-learning-col">
             <h3 class="mp-col-title">First-attempt accuracy</h3>
+
             <div class="mp-delta-row">
               <p class="mp-big-compare">
                 <span class="mp-num-earlier">50%</span>
@@ -111,11 +125,14 @@
                 </div>
               </div>
             </div>
+
+            <p class="mp-insight-line">First-attempt accuracy rose from 50% to 70%.</p>
           </div>
 
           <!-- Right column: After feedback -->
           <div class="mp-learning-col mp-learning-col-right">
             <h3 class="mp-col-title">After feedback</h3>
+
             <div class="mp-delta-row">
               <p class="mp-big-result">6 of 8 corrected on retry</p>
               <span class="mp-status-pill mp-status-improved">75%</span>
@@ -134,7 +151,9 @@
               </figcaption>
             </figure>
 
-            <p class="mp-retry-support">All 10 original mistakes from 22–28 Nov</p>
+            <p class="mp-insight-line">
+              You corrected 6 of 8 mistakes on retry. Both incorrect answers left out the units.
+            </p>
           </div>
         </div>
 
@@ -162,7 +181,6 @@
           </details>
         </div>
 
-        <!-- Prominent closing disclosure -->
         <details class="mp-disclosure mp-practice-disclosure">
           <summary class="mp-summary mp-practice-summary">Practise explaining the slope</summary>
           <div class="mp-disclosure-body">
@@ -187,26 +205,191 @@
         </details>
       </section>
 
-      <!-- 5. ASSIGNMENTS -->
-      <section class="mp-panel" aria-labelledby="mp-assignments-heading">
+      <!-- 5. SCORE TREND (heading -> chart -> one short insight -> expandable details -> subject breakdown below) -->
+      <section class="mp-panel" aria-labelledby="mp-score-trend-heading">
         <div class="mp-panel-head">
-          <h2 id="mp-assignments-heading" class="mp-section-title">Assignments</h2>
+          <h2 id="mp-score-trend-heading" class="mp-section-title">Score Trend</h2>
+          <p class="mp-section-sub">Last 7 graded assignments</p>
         </div>
 
-        <figure class="mp-seg-block mp-assign-seg">
-          <div class="mp-seg-bar" role="img" aria-label="12 total assignments: 9 Completed, 2 In Progress, 1 Not Started">
-            <span class="mp-seg mp-seg-a-done"></span>
-            <span class="mp-seg mp-seg-a-prog"></span>
-            <span class="mp-seg mp-seg-a-todo"></span>
+        <div class="mp-col-chart" role="img" aria-label="Score Trend across last 7 graded assignments on a 0 to 100% scale: 22 Nov ML 60%, 23 Nov DSA 70%, 24 Nov Stats 80%, 25 Nov ML 80%, 26 Nov Stats 90%, 29 Nov DSA 85%, 2 Dec Stats 90%">
+          <div class="mp-y-axis" aria-hidden="true">
+            <span>100%</span>
+            <span>75%</span>
+            <span>50%</span>
+            <span>25%</span>
+            <span>0%</span>
           </div>
-          <figcaption class="mp-seg-legend">
-            <span class="mp-legend-item"><span class="mp-swatch mp-swatch-teal" aria-hidden="true"></span>Completed — 9</span>
-            <span class="mp-legend-item"><span class="mp-swatch mp-swatch-blue" aria-hidden="true"></span>In Progress — 2</span>
-            <span class="mp-legend-item"><span class="mp-swatch mp-swatch-slate" aria-hidden="true"></span>Not Started — 1</span>
-          </figcaption>
-        </figure>
+          <div class="mp-col-plot">
+            <div class="mp-col-item">
+              <div class="mp-col-track">
+                <div class="mp-col-bar mp-bar-1">
+                  <span class="mp-col-pct">60%</span>
+                </div>
+              </div>
+              <div class="mp-col-labels">
+                <span class="mp-col-subj">ML</span>
+                <span class="mp-col-date">22 Nov</span>
+              </div>
+            </div>
 
-        <h3 class="mp-subhead">Remaining work</h3>
+            <div class="mp-col-item">
+              <div class="mp-col-track">
+                <div class="mp-col-bar mp-bar-2">
+                  <span class="mp-col-pct">70%</span>
+                </div>
+              </div>
+              <div class="mp-col-labels">
+                <span class="mp-col-subj">DSA</span>
+                <span class="mp-col-date">23 Nov</span>
+              </div>
+            </div>
+
+            <div class="mp-col-item">
+              <div class="mp-col-track">
+                <div class="mp-col-bar mp-bar-3">
+                  <span class="mp-col-pct">80%</span>
+                </div>
+              </div>
+              <div class="mp-col-labels">
+                <span class="mp-col-subj">Stats</span>
+                <span class="mp-col-date">24 Nov</span>
+              </div>
+            </div>
+
+            <div class="mp-col-item">
+              <div class="mp-col-track">
+                <div class="mp-col-bar mp-bar-4">
+                  <span class="mp-col-pct">80%</span>
+                </div>
+              </div>
+              <div class="mp-col-labels">
+                <span class="mp-col-subj">ML</span>
+                <span class="mp-col-date">25 Nov</span>
+              </div>
+            </div>
+
+            <div class="mp-col-item">
+              <div class="mp-col-track">
+                <div class="mp-col-bar mp-bar-5">
+                  <span class="mp-col-pct">90%</span>
+                </div>
+              </div>
+              <div class="mp-col-labels">
+                <span class="mp-col-subj">Stats</span>
+                <span class="mp-col-date">26 Nov</span>
+              </div>
+            </div>
+
+            <div class="mp-col-item">
+              <div class="mp-col-track">
+                <div class="mp-col-bar mp-bar-6">
+                  <span class="mp-col-pct">85%</span>
+                </div>
+              </div>
+              <div class="mp-col-labels">
+                <span class="mp-col-subj">DSA</span>
+                <span class="mp-col-date">29 Nov</span>
+              </div>
+            </div>
+
+            <div class="mp-col-item">
+              <div class="mp-col-track">
+                <div class="mp-col-bar mp-bar-7">
+                  <span class="mp-col-pct">90%</span>
+                </div>
+              </div>
+              <div class="mp-col-labels">
+                <span class="mp-col-subj">Stats</span>
+                <span class="mp-col-date">2 Dec</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="mp-insight-line">
+          Scores ranged from 60% to 90% across different assignments; see <a class="mp-text-link" href="#mp-learning-heading">Linear Regression</a> for comparable practice improvement.
+        </p>
+
+        <details class="mp-disclosure mp-disclosure-line">
+          <summary class="mp-summary">View individual scores</summary>
+          <div class="mp-disclosure-body mp-table-wrap">
+            <table class="mp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Subject</th>
+                  <th scope="col">Raw marks</th>
+                  <th scope="col" class="mp-num-col">Score</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>22 Nov</td><td>Machine Learning</td><td>12/20</td><td class="mp-num-col">60%</td></tr>
+                <tr><td>23 Nov</td><td>DSA</td><td>7/10</td><td class="mp-num-col">70%</td></tr>
+                <tr><td>24 Nov</td><td>Statistics</td><td>8/10</td><td class="mp-num-col">80%</td></tr>
+                <tr><td>25 Nov</td><td>Machine Learning</td><td>16/20</td><td class="mp-num-col">80%</td></tr>
+                <tr><td>26 Nov</td><td>Statistics</td><td>9/10</td><td class="mp-num-col">90%</td></tr>
+                <tr><td>29 Nov</td><td>DSA</td><td>17/20</td><td class="mp-num-col">85%</td></tr>
+                <tr><td>2 Dec</td><td>Statistics</td><td>9/10</td><td class="mp-num-col">90%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <div class="mp-subject-block">
+          <h3 class="mp-subhead">By subject</h3>
+          <div class="mp-table-wrap">
+            <table class="mp-table mp-subject-table">
+              <thead>
+                <tr>
+                  <th scope="col">Subject</th>
+                  <th scope="col" class="mp-num-col">Submitted</th>
+                  <th scope="col" class="mp-num-col">Graded points</th>
+                  <th scope="col" class="mp-num-col">Score</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Machine Learning</td>
+                  <td class="mp-num-col">3/4</td>
+                  <td class="mp-num-col">28/40</td>
+                  <td class="mp-num-col">70%</td>
+                </tr>
+                <tr>
+                  <td>Data Structures and Algorithms</td>
+                  <td class="mp-num-col">3/4</td>
+                  <td class="mp-num-col">24/30</td>
+                  <td class="mp-num-col">80%</td>
+                </tr>
+                <tr>
+                  <td>Statistics</td>
+                  <td class="mp-num-col">3/4</td>
+                  <td class="mp-num-col">26/30</td>
+                  <td class="mp-num-col">87%</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">Overall</th>
+                  <td class="mp-num-col">9/12</td>
+                  <td class="mp-num-col">78/100</td>
+                  <td class="mp-num-col">78%</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <p class="mp-note-line">
+            Machine Learning and DSA each have one submission awaiting grading.
+          </p>
+        </div>
+      </section>
+
+      <!-- 6. REMAINING WORK (no duplicate assignment segmented bar) -->
+      <section class="mp-panel" aria-labelledby="mp-assignments-heading">
+        <div class="mp-panel-head">
+          <h2 id="mp-assignments-heading" class="mp-section-title">Remaining work</h2>
+          <p class="mp-section-sub">3 remaining · 1 overdue · 1 due tomorrow</p>
+        </div>
 
         <ul class="mp-assign-list">
           <li id="mp-greedy-row" class="mp-assign-row mp-assign-row-first">
@@ -298,189 +481,7 @@
         </details>
       </section>
 
-      <!-- 6. SCORE TREND AND SUBJECT BREAKDOWN -->
-      <section class="mp-panel" aria-labelledby="mp-score-trend-heading">
-        <div class="mp-panel-head">
-          <h2 id="mp-score-trend-heading" class="mp-section-title">Score Trend</h2>
-          <p class="mp-section-sub">Last 7 graded assignments</p>
-        </div>
-
-        <div class="mp-trend-grid">
-          <div class="mp-trend-chart-col">
-            <div class="mp-col-chart" role="img" aria-label="Score Trend across last 7 graded assignments on a 0 to 100% scale: 22 Nov ML 60%, 23 Nov DSA 70%, 24 Nov Stats 80%, 25 Nov ML 80%, 26 Nov Stats 90%, 29 Nov DSA 85%, 2 Dec Stats 90%">
-              <div class="mp-y-axis" aria-hidden="true">
-                <span>100%</span>
-                <span>75%</span>
-                <span>50%</span>
-                <span>25%</span>
-                <span>0%</span>
-              </div>
-              <div class="mp-col-plot">
-                <div class="mp-col-item">
-                  <div class="mp-col-track">
-                    <div class="mp-col-bar mp-bar-1">
-                      <span class="mp-col-pct">60%</span>
-                    </div>
-                  </div>
-                  <div class="mp-col-labels">
-                    <span class="mp-col-subj">ML</span>
-                    <span class="mp-col-date">22 Nov</span>
-                  </div>
-                </div>
-
-                <div class="mp-col-item">
-                  <div class="mp-col-track">
-                    <div class="mp-col-bar mp-bar-2">
-                      <span class="mp-col-pct">70%</span>
-                    </div>
-                  </div>
-                  <div class="mp-col-labels">
-                    <span class="mp-col-subj">DSA</span>
-                    <span class="mp-col-date">23 Nov</span>
-                  </div>
-                </div>
-
-                <div class="mp-col-item">
-                  <div class="mp-col-track">
-                    <div class="mp-col-bar mp-bar-3">
-                      <span class="mp-col-pct">80%</span>
-                    </div>
-                  </div>
-                  <div class="mp-col-labels">
-                    <span class="mp-col-subj">Stats</span>
-                    <span class="mp-col-date">24 Nov</span>
-                  </div>
-                </div>
-
-                <div class="mp-col-item">
-                  <div class="mp-col-track">
-                    <div class="mp-col-bar mp-bar-4">
-                      <span class="mp-col-pct">80%</span>
-                    </div>
-                  </div>
-                  <div class="mp-col-labels">
-                    <span class="mp-col-subj">ML</span>
-                    <span class="mp-col-date">25 Nov</span>
-                  </div>
-                </div>
-
-                <div class="mp-col-item">
-                  <div class="mp-col-track">
-                    <div class="mp-col-bar mp-bar-5">
-                      <span class="mp-col-pct">90%</span>
-                    </div>
-                  </div>
-                  <div class="mp-col-labels">
-                    <span class="mp-col-subj">Stats</span>
-                    <span class="mp-col-date">26 Nov</span>
-                  </div>
-                </div>
-
-                <div class="mp-col-item">
-                  <div class="mp-col-track">
-                    <div class="mp-col-bar mp-bar-6">
-                      <span class="mp-col-pct">85%</span>
-                    </div>
-                  </div>
-                  <div class="mp-col-labels">
-                    <span class="mp-col-subj">DSA</span>
-                    <span class="mp-col-date">29 Nov</span>
-                  </div>
-                </div>
-
-                <div class="mp-col-item">
-                  <div class="mp-col-track">
-                    <div class="mp-col-bar mp-bar-7">
-                      <span class="mp-col-pct">90%</span>
-                    </div>
-                  </div>
-                  <div class="mp-col-labels">
-                    <span class="mp-col-subj">Stats</span>
-                    <span class="mp-col-date">2 Dec</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="mp-subject-col">
-            <h3 class="mp-subhead">By subject</h3>
-            <div class="mp-table-wrap">
-              <table class="mp-table mp-subject-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Subject</th>
-                    <th scope="col" class="mp-num-col">Submitted</th>
-                    <th scope="col" class="mp-num-col">Graded points</th>
-                    <th scope="col" class="mp-num-col">Score</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Machine Learning</td>
-                    <td class="mp-num-col">3/4</td>
-                    <td class="mp-num-col">28/40</td>
-                    <td class="mp-num-col">70%</td>
-                  </tr>
-                  <tr>
-                    <td>Data Structures and Algorithms</td>
-                    <td class="mp-num-col">3/4</td>
-                    <td class="mp-num-col">24/30</td>
-                    <td class="mp-num-col">80%</td>
-                  </tr>
-                  <tr>
-                    <td>Statistics</td>
-                    <td class="mp-num-col">3/4</td>
-                    <td class="mp-num-col">26/30</td>
-                    <td class="mp-num-col">87%</td>
-                  </tr>
-                </tbody>
-                <tfoot>
-                  <tr>
-                    <th scope="row">Overall</th>
-                    <td class="mp-num-col">9/12</td>
-                    <td class="mp-num-col">78/100</td>
-                    <td class="mp-num-col">78%</td>
-                  </tr>
-                </tfoot>
-              </table>
-            </div>
-            <p class="mp-note-line">
-              Machine Learning and DSA each have one submission awaiting grading.
-            </p>
-            <p class="mp-note-line">
-              These assignments cover different topics. Use the comparable practice sets in <a class="mp-text-link" href="#mp-learning-heading">Linear Regression</a> for improvement comparisons.
-            </p>
-          </div>
-        </div>
-
-        <details class="mp-disclosure mp-disclosure-line">
-          <summary class="mp-summary">View individual scores</summary>
-          <div class="mp-disclosure-body mp-table-wrap">
-            <table class="mp-table">
-              <thead>
-                <tr>
-                  <th scope="col">Date</th>
-                  <th scope="col">Subject</th>
-                  <th scope="col">Raw marks</th>
-                  <th scope="col" class="mp-num-col">Score</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td>22 Nov</td><td>Machine Learning</td><td>12/20</td><td class="mp-num-col">60%</td></tr>
-                <tr><td>23 Nov</td><td>DSA</td><td>7/10</td><td class="mp-num-col">70%</td></tr>
-                <tr><td>24 Nov</td><td>Statistics</td><td>8/10</td><td class="mp-num-col">80%</td></tr>
-                <tr><td>25 Nov</td><td>Machine Learning</td><td>16/20</td><td class="mp-num-col">80%</td></tr>
-                <tr><td>26 Nov</td><td>Statistics</td><td>9/10</td><td class="mp-num-col">90%</td></tr>
-                <tr><td>29 Nov</td><td>DSA</td><td>17/20</td><td class="mp-num-col">85%</td></tr>
-                <tr><td>2 Dec</td><td>Statistics</td><td>9/10</td><td class="mp-num-col">90%</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </details>
-      </section>
-
-      <!-- 7. STUDY ACTIVITY -->
+      <!-- 7. STUDY ACTIVITY (heading -> calendar + stats -> one short insight) -->
       <section class="mp-panel" aria-labelledby="mp-activity-heading">
         <div class="mp-panel-head">
           <h2 id="mp-activity-heading" class="mp-section-title">Study activity</h2>
@@ -594,6 +595,10 @@
             </div>
           </dl>
         </div>
+
+        <p class="mp-insight-line">
+          Active on 10 of 14 days, including the last 4 days in a row (2–5 Dec).
+        </p>
       </section>
 
       <!-- 8. HOW THESE NUMBERS WORK -->
