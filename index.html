@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Progress — InSync by DASCAIN</title>
+  <link rel="stylesheet" href="my-progress.css">
+</head>
+<body class="mp-preview-body">
+  <!-- Preview shell only: omit body.mp-preview-body and .mp-preview-shell when embedding inside the host student layout. -->
+  <main class="mp-preview-shell">
+
+    <!-- BEGIN InSync My Progress (reusable content block for host integration) -->
+    <section class="insync-progress" aria-labelledby="mp-title">
+      <!--
+        DEVELOPER INTEGRATION NOTES & PROPOSED DEMO INPUTS (do not render on page):
+        1. Sample snapshot: 5 Dec 2026, 6 PM IST. All values below are precomputed fictional data.
+        2. Proposed data inputs for future backend wiring (not a database schema):
+           - deadlines: per-assignment due timestamps in IST (4 Dec, 6 Dec, 9 Dec 2026 at 18:00 IST) + late-submission acceptance flag.
+           - matched_retries: links each original missed practice question to the student's first matched follow-up after feedback, kept separate from comparable first-attempt practice sets.
+           - activity_history: daily IST calendar rollup recording submitted work or completed practice (logins excluded).
+        3. Assignment completion assumption: "10 of 12 completed (83%)" assumes late submissions are accepted and the required assignment list remains fixed.
+        4. Unconfirmed metrics — DO NOT render on the visible page and NEVER combine engagement with academic performance:
+           - Time Spent (definition unconfirmed)
+           - Engagement Rate (definition unconfirmed)
+           - PEARL (keep separate from academic performance)
+      -->
+
+      <!-- 1. PAGE HEADING -->
+      <header class="mp-header">
+        <h1 id="mp-title" class="mp-title">My Progress</h1>
+        <p class="mp-snapshot-date">Sample data · 5 Dec 2026, 6 PM IST</p>
+      </header>
+
+      <!-- 2. ONE HIGHLIGHTED NEXT ACTION -->
+      <section class="mp-panel mp-next-panel" aria-labelledby="mp-next-heading">
+        <div class="mp-next-content">
+          <p class="mp-next-kicker">Next step</p>
+          <div class="mp-next-title-row">
+            <h2 id="mp-next-heading" class="mp-next-title">Finish the Greedy Algorithms worksheet</h2>
+            <span class="mp-status-pill mp-status-overdue">Overdue by 1 day</span>
+          </div>
+          <p class="mp-next-meta">6 of 10 answered · 4 questions left</p>
+          <div class="mp-progress-track" role="img" aria-label="Worksheet question progress: 6 of 10 answered, 60%">
+            <span class="mp-progress-fill mp-fill-next"></span>
+          </div>
+        </div>
+        <div class="mp-next-actions">
+          <a class="mp-primary-btn" href="#mp-greedy-row">Review worksheet ↓</a>
+          <a class="mp-text-link" href="#mp-greedy-example">See worked example</a>
+        </div>
+      </section>
+
+      <!-- 3. THREE SUMMARY METRICS IN ONE STRIP -->
+      <section class="mp-panel mp-summary-strip" aria-label="Key summary metrics">
+        <div class="mp-summary-col">
+          <p class="mp-summary-label">Assignments completed</p>
+          <p class="mp-summary-value">9 of 12</p>
+          <p class="mp-summary-sub">75%</p>
+        </div>
+        <div class="mp-summary-col">
+          <p class="mp-summary-label">Graded score</p>
+          <p class="mp-summary-value">78%</p>
+          <p class="mp-summary-sub">7 graded · 2 awaiting grades</p>
+        </div>
+        <div class="mp-summary-col">
+          <p class="mp-summary-label">Study streak</p>
+          <p class="mp-summary-value">4 days</p>
+          <p class="mp-summary-sub">Active 5 of the last 7 days</p>
+        </div>
+      </section>
+
+      <!-- 4. LINEAR REGRESSION (LEARNING PROGRESS & FEEDBACK) -->
+      <section class="mp-panel mp-learning-panel" aria-labelledby="mp-learning-heading">
+        <div class="mp-panel-head">
+          <h2 id="mp-learning-heading" class="mp-section-title">Linear Regression</h2>
+          <p class="mp-section-sub">Machine Learning · Practice</p>
+        </div>
+
+        <div class="mp-learning-cols">
+          <!-- Left column: First-attempt accuracy -->
+          <div class="mp-learning-col">
+            <h3 class="mp-col-title">First-attempt accuracy</h3>
+            <div class="mp-delta-row">
+              <p class="mp-big-compare">
+                <span class="mp-num-earlier">50%</span>
+                <span class="mp-arrow" aria-hidden="true">→</span>
+                <span class="mp-num-improved">70%</span>
+              </p>
+              <span class="mp-status-pill mp-status-improved">Up 20 percentage points</span>
+            </div>
+
+            <div class="mp-bar-group">
+              <div class="mp-hbar-item">
+                <div class="mp-hbar-top">
+                  <span class="mp-hbar-label">22–28 Nov</span>
+                  <span class="mp-hbar-count">10 of 20 correct · 50%</span>
+                </div>
+                <div class="mp-hbar-track" role="img" aria-label="22 to 28 November: 10 of 20 correct, 50%">
+                  <span class="mp-hbar-fill mp-fill-prev"></span>
+                </div>
+              </div>
+
+              <div class="mp-hbar-item">
+                <div class="mp-hbar-top">
+                  <span class="mp-hbar-label">29 Nov–5 Dec</span>
+                  <span class="mp-hbar-count">14 of 20 correct · 70%</span>
+                </div>
+                <div class="mp-hbar-track" role="img" aria-label="29 November to 5 December: 14 of 20 correct, 70%">
+                  <span class="mp-hbar-fill mp-fill-curr"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right column: After feedback -->
+          <div class="mp-learning-col mp-learning-col-right">
+            <h3 class="mp-col-title">After feedback</h3>
+            <div class="mp-delta-row">
+              <p class="mp-big-result">6 of 8 corrected on retry</p>
+              <span class="mp-status-pill mp-status-improved">75%</span>
+            </div>
+
+            <figure class="mp-seg-block">
+              <div class="mp-seg-bar" role="img" aria-label="10 original mistakes: 6 corrected (60%), 2 still incorrect (20%), 2 not retried (20%)">
+                <span class="mp-seg mp-seg-corrected"></span>
+                <span class="mp-seg mp-seg-incorrect"></span>
+                <span class="mp-seg mp-seg-unretried"></span>
+              </div>
+              <figcaption class="mp-seg-legend">
+                <span class="mp-legend-item"><span class="mp-swatch mp-swatch-teal" aria-hidden="true"></span>6 corrected</span>
+                <span class="mp-legend-item"><span class="mp-swatch mp-swatch-red" aria-hidden="true"></span>2 still incorrect</span>
+                <span class="mp-legend-item"><span class="mp-swatch mp-swatch-slate" aria-hidden="true"></span>2 not retried</span>
+              </figcaption>
+            </figure>
+
+            <p class="mp-retry-support">All 10 original mistakes from 22–28 Nov</p>
+          </div>
+        </div>
+
+        <div class="mp-learning-extras">
+          <details class="mp-disclosure mp-disclosure-line">
+            <summary class="mp-summary">See a feedback example (separate 4.5-mark question)</summary>
+            <div class="mp-disclosure-body mp-feedback-example">
+              <p class="mp-separate-note">
+                Separate question (4.5 marks per hour) — distinct from the 3-mark practice task below.
+              </p>
+              <p><strong>Original answer (22–28 Nov):</strong> “The exam score is 4.5.”</p>
+              <p><strong>Feedback:</strong> Slope shows how much the predicted outcome changes for each 1-unit increase in hours studied. Name both units.</p>
+              <p><strong>Matched retry (<span class="mp-inline-teal">Corrected</span>):</strong> “For each additional hour studied, the predicted exam score increases by 4.5 marks.”</p>
+            </div>
+          </details>
+
+          <details class="mp-disclosure mp-disclosure-line">
+            <summary class="mp-summary">Other topics</summary>
+            <div class="mp-disclosure-body">
+              <ul class="mp-compact-list">
+                <li><strong>Greedy Algorithms</strong> — 3/4 correct · Limited evidence</li>
+                <li><strong>Sampling</strong> — 8/10 correct · No earlier comparison</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <!-- Prominent closing disclosure -->
+        <details class="mp-disclosure mp-practice-disclosure">
+          <summary class="mp-summary mp-practice-summary">Practise explaining the slope</summary>
+          <div class="mp-disclosure-body">
+            <p class="mp-rec-copy">
+              You scored 9/10 on calculations and 5/10 on interpretation. Both incorrect retries left out the units.
+            </p>
+            <div class="mp-question-block">
+              <p class="mp-question-label">Practice task (3 marks per hour)</p>
+              <p class="mp-question-text">
+                A model predicts 3 extra marks for each additional hour studied. Explain the slope in one sentence, including both units.
+              </p>
+              <details class="mp-disclosure mp-disclosure-nested">
+                <summary class="mp-summary">Show example answer</summary>
+                <div class="mp-disclosure-body">
+                  <p class="mp-answer-text">
+                    For each additional hour studied, the model predicts 3 more marks on average.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- 5. ASSIGNMENTS -->
+      <section class="mp-panel" aria-labelledby="mp-assignments-heading">
+        <div class="mp-panel-head">
+          <h2 id="mp-assignments-heading" class="mp-section-title">Assignments</h2>
+        </div>
+
+        <figure class="mp-seg-block mp-assign-seg">
+          <div class="mp-seg-bar" role="img" aria-label="12 total assignments: 9 Completed, 2 In Progress, 1 Not Started">
+            <span class="mp-seg mp-seg-a-done"></span>
+            <span class="mp-seg mp-seg-a-prog"></span>
+            <span class="mp-seg mp-seg-a-todo"></span>
+          </div>
+          <figcaption class="mp-seg-legend">
+            <span class="mp-legend-item"><span class="mp-swatch mp-swatch-teal" aria-hidden="true"></span>Completed — 9</span>
+            <span class="mp-legend-item"><span class="mp-swatch mp-swatch-blue" aria-hidden="true"></span>In Progress — 2</span>
+            <span class="mp-legend-item"><span class="mp-swatch mp-swatch-slate" aria-hidden="true"></span>Not Started — 1</span>
+          </figcaption>
+        </figure>
+
+        <h3 class="mp-subhead">Remaining work</h3>
+
+        <ul class="mp-assign-list">
+          <li id="mp-greedy-row" class="mp-assign-row mp-assign-row-first">
+            <details class="mp-disclosure mp-assign-details">
+              <summary class="mp-summary mp-assign-summary">
+                <span class="mp-assign-cols">
+                  <span class="mp-assign-title-col">
+                    <span class="mp-assign-name">Greedy Algorithms worksheet</span>
+                    <span class="mp-assign-subj">CS201 Data Structures and Algorithms</span>
+                  </span>
+                  <span class="mp-assign-progress">6/10 answered · In Progress</span>
+                  <span class="mp-assign-deadline">
+                    <span class="mp-status-pill mp-status-overdue">Overdue · 4 Dec, 6 PM</span>
+                  </span>
+                </span>
+              </summary>
+              <div class="mp-disclosure-body mp-assign-extra">
+                <p class="mp-meta-inline">Batch B2 · Prof. Meera Nair · Difficulty: Medium–Hard</p>
+              </div>
+            </details>
+
+            <!-- Assumes late submissions are accepted and the required assignment list remains fixed. -->
+            <p class="mp-assign-impact">
+              Submitting this worksheet would bring you to 10 of 12 completed (83%).
+            </p>
+
+            <details class="mp-disclosure mp-worked-disclosure">
+              <summary id="mp-greedy-example" class="mp-summary">Worked example · Greedy Algorithms</summary>
+              <div class="mp-disclosure-body">
+                <p>
+                  With coins worth 1, 3 and 4, make a total of 6. Choosing the largest coin first gives 4 + 1 + 1. Choosing 3 + 3 uses only two coins.
+                </p>
+                <p class="mp-tutor-label">AI Tutor question (select to copy):</p>
+                <blockquote class="mp-tutor-prompt">Why does choosing the largest coin first fail here?</blockquote>
+              </div>
+            </details>
+          </li>
+
+          <li class="mp-assign-row">
+            <details class="mp-disclosure mp-assign-details">
+              <summary class="mp-summary mp-assign-summary">
+                <span class="mp-assign-cols">
+                  <span class="mp-assign-title-col">
+                    <span class="mp-assign-name">Regression lab</span>
+                    <span class="mp-assign-subj">Machine Learning</span>
+                  </span>
+                  <span class="mp-assign-progress">3/10 answered · In Progress</span>
+                  <span class="mp-assign-deadline">
+                    <span class="mp-status-pill mp-status-due">Due tomorrow · 6 Dec, 6 PM</span>
+                  </span>
+                </span>
+              </summary>
+              <div class="mp-disclosure-body mp-assign-extra">
+                <p class="mp-meta-inline">Batch B2 · Prof. Arjun Menon · Difficulty: Medium</p>
+              </div>
+            </details>
+          </li>
+
+          <li class="mp-assign-row">
+            <details class="mp-disclosure mp-assign-details">
+              <summary class="mp-summary mp-assign-summary">
+                <span class="mp-assign-cols">
+                  <span class="mp-assign-title-col">
+                    <span class="mp-assign-name">Sampling report</span>
+                    <span class="mp-assign-subj">Statistics</span>
+                  </span>
+                  <span class="mp-assign-progress">0/10 answered · Not Started</span>
+                  <span class="mp-assign-deadline">
+                    <span class="mp-status-pill mp-status-upcoming">Due 9 Dec, 6 PM</span>
+                  </span>
+                </span>
+              </summary>
+              <div class="mp-disclosure-body mp-assign-extra">
+                <p class="mp-meta-inline">Batch B2 · Prof. Kavita Rao · Difficulty: Standard</p>
+              </div>
+            </details>
+          </li>
+        </ul>
+
+        <details class="mp-disclosure mp-disclosure-line mp-submission-details">
+          <summary class="mp-summary">Submission details</summary>
+          <div class="mp-disclosure-body">
+            <ul class="mp-compact-list">
+              <li>8 of 9 submitted on time · 89%</li>
+              <li>1 submitted late</li>
+              <li>7 graded · 2 awaiting grades</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- 6. SCORE TREND AND SUBJECT BREAKDOWN -->
+      <section class="mp-panel" aria-labelledby="mp-score-trend-heading">
+        <div class="mp-panel-head">
+          <h2 id="mp-score-trend-heading" class="mp-section-title">Score Trend</h2>
+          <p class="mp-section-sub">Last 7 graded assignments</p>
+        </div>
+
+        <div class="mp-trend-grid">
+          <div class="mp-trend-chart-col">
+            <div class="mp-col-chart" role="img" aria-label="Score Trend across last 7 graded assignments on a 0 to 100% scale: 22 Nov ML 60%, 23 Nov DSA 70%, 24 Nov Stats 80%, 25 Nov ML 80%, 26 Nov Stats 90%, 29 Nov DSA 85%, 2 Dec Stats 90%">
+              <div class="mp-y-axis" aria-hidden="true">
+                <span>100%</span>
+                <span>75%</span>
+                <span>50%</span>
+                <span>25%</span>
+                <span>0%</span>
+              </div>
+              <div class="mp-col-plot">
+                <div class="mp-col-item">
+                  <div class="mp-col-track">
+                    <div class="mp-col-bar mp-bar-1">
+                      <span class="mp-col-pct">60%</span>
+                    </div>
+                  </div>
+                  <div class="mp-col-labels">
+                    <span class="mp-col-subj">ML</span>
+                    <span class="mp-col-date">22 Nov</span>
+                  </div>
+                </div>
+
+                <div class="mp-col-item">
+                  <div class="mp-col-track">
+                    <div class="mp-col-bar mp-bar-2">
+                      <span class="mp-col-pct">70%</span>
+                    </div>
+                  </div>
+                  <div class="mp-col-labels">
+                    <span class="mp-col-subj">DSA</span>
+                    <span class="mp-col-date">23 Nov</span>
+                  </div>
+                </div>
+
+                <div class="mp-col-item">
+                  <div class="mp-col-track">
+                    <div class="mp-col-bar mp-bar-3">
+                      <span class="mp-col-pct">80%</span>
+                    </div>
+                  </div>
+                  <div class="mp-col-labels">
+                    <span class="mp-col-subj">Stats</span>
+                    <span class="mp-col-date">24 Nov</span>
+                  </div>
+                </div>
+
+                <div class="mp-col-item">
+                  <div class="mp-col-track">
+                    <div class="mp-col-bar mp-bar-4">
+                      <span class="mp-col-pct">80%</span>
+                    </div>
+                  </div>
+                  <div class="mp-col-labels">
+                    <span class="mp-col-subj">ML</span>
+                    <span class="mp-col-date">25 Nov</span>
+                  </div>
+                </div>
+
+                <div class="mp-col-item">
+                  <div class="mp-col-track">
+                    <div class="mp-col-bar mp-bar-5">
+                      <span class="mp-col-pct">90%</span>
+                    </div>
+                  </div>
+                  <div class="mp-col-labels">
+                    <span class="mp-col-subj">Stats</span>
+                    <span class="mp-col-date">26 Nov</span>
+                  </div>
+                </div>
+
+                <div class="mp-col-item">
+                  <div class="mp-col-track">
+                    <div class="mp-col-bar mp-bar-6">
+                      <span class="mp-col-pct">85%</span>
+                    </div>
+                  </div>
+                  <div class="mp-col-labels">
+                    <span class="mp-col-subj">DSA</span>
+                    <span class="mp-col-date">29 Nov</span>
+                  </div>
+                </div>
+
+                <div class="mp-col-item">
+                  <div class="mp-col-track">
+                    <div class="mp-col-bar mp-bar-7">
+                      <span class="mp-col-pct">90%</span>
+                    </div>
+                  </div>
+                  <div class="mp-col-labels">
+                    <span class="mp-col-subj">Stats</span>
+                    <span class="mp-col-date">2 Dec</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mp-subject-col">
+            <h3 class="mp-subhead">By subject</h3>
+            <div class="mp-table-wrap">
+              <table class="mp-table mp-subject-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Subject</th>
+                    <th scope="col" class="mp-num-col">Submitted</th>
+                    <th scope="col" class="mp-num-col">Graded points</th>
+                    <th scope="col" class="mp-num-col">Score</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Machine Learning</td>
+                    <td class="mp-num-col">3/4</td>
+                    <td class="mp-num-col">28/40</td>
+                    <td class="mp-num-col">70%</td>
+                  </tr>
+                  <tr>
+                    <td>Data Structures and Algorithms</td>
+                    <td class="mp-num-col">3/4</td>
+                    <td class="mp-num-col">24/30</td>
+                    <td class="mp-num-col">80%</td>
+                  </tr>
+                  <tr>
+                    <td>Statistics</td>
+                    <td class="mp-num-col">3/4</td>
+                    <td class="mp-num-col">26/30</td>
+                    <td class="mp-num-col">87%</td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <th scope="row">Overall</th>
+                    <td class="mp-num-col">9/12</td>
+                    <td class="mp-num-col">78/100</td>
+                    <td class="mp-num-col">78%</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+            <p class="mp-note-line">
+              Machine Learning and DSA each have one submission awaiting grading.
+            </p>
+            <p class="mp-note-line">
+              These assignments cover different topics. Use the comparable practice sets in <a class="mp-text-link" href="#mp-learning-heading">Linear Regression</a> for improvement comparisons.
+            </p>
+          </div>
+        </div>
+
+        <details class="mp-disclosure mp-disclosure-line">
+          <summary class="mp-summary">View individual scores</summary>
+          <div class="mp-disclosure-body mp-table-wrap">
+            <table class="mp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Subject</th>
+                  <th scope="col">Raw marks</th>
+                  <th scope="col" class="mp-num-col">Score</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>22 Nov</td><td>Machine Learning</td><td>12/20</td><td class="mp-num-col">60%</td></tr>
+                <tr><td>23 Nov</td><td>DSA</td><td>7/10</td><td class="mp-num-col">70%</td></tr>
+                <tr><td>24 Nov</td><td>Statistics</td><td>8/10</td><td class="mp-num-col">80%</td></tr>
+                <tr><td>25 Nov</td><td>Machine Learning</td><td>16/20</td><td class="mp-num-col">80%</td></tr>
+                <tr><td>26 Nov</td><td>Statistics</td><td>9/10</td><td class="mp-num-col">90%</td></tr>
+                <tr><td>29 Nov</td><td>DSA</td><td>17/20</td><td class="mp-num-col">85%</td></tr>
+                <tr><td>2 Dec</td><td>Statistics</td><td>9/10</td><td class="mp-num-col">90%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. STUDY ACTIVITY -->
+      <section class="mp-panel" aria-labelledby="mp-activity-heading">
+        <div class="mp-panel-head">
+          <h2 id="mp-activity-heading" class="mp-section-title">Study activity</h2>
+          <p class="mp-section-sub">22 Nov–5 Dec 2026 (IST)</p>
+        </div>
+
+        <div class="mp-activity-layout">
+          <div class="mp-cal-wrap">
+            <div class="mp-cal-weekdays" aria-hidden="true">
+              <span>Sun</span>
+              <span>Mon</span>
+              <span>Tue</span>
+              <span>Wed</span>
+              <span>Thu</span>
+              <span>Fri</span>
+              <span>Sat</span>
+            </div>
+
+            <div class="mp-cal-grid" role="list" aria-label="14-day study activity calendar from 22 Nov to 5 Dec 2026">
+              <div class="mp-cal-day mp-cal-active" role="listitem" title="22 Nov 2026 — Active">
+                <span class="mp-cal-num">22 <span class="mp-cal-month">Nov</span></span>
+                <span class="mp-cal-marker mp-marker-active" aria-hidden="true"></span>
+                <span class="mp-sr-only">22 Nov 2026: Active</span>
+              </div>
+              <div class="mp-cal-day mp-cal-active" role="listitem" title="23 Nov 2026 — Active">
+                <span class="mp-cal-num">23</span>
+                <span class="mp-cal-marker mp-marker-active" aria-hidden="true"></span>
+                <span class="mp-sr-only">23 Nov 2026: Active</span>
+              </div>
+              <div class="mp-cal-day mp-cal-active" role="listitem" title="24 Nov 2026 — Active">
+                <span class="mp-cal-num">24</span>
+                <span class="mp-cal-marker mp-marker-active" aria-hidden="true"></span>
+                <span class="mp-sr-only">24 Nov 2026: Active</span>
+              </div>
+              <div class="mp-cal-day mp-cal-active" role="listitem" title="25 Nov 2026 — Active">
+                <span class="mp-cal-num">25</span>
+                <span class="mp-cal-marker mp-marker-active" aria-hidden="true"></span>
+                <span class="mp-sr-only">25 Nov 2026: Active</span>
+              </div>
+              <div class="mp-cal-day mp-cal-active" role="listitem" title="26 Nov 2026 — Active">
+                <span class="mp-cal-num">26</span>
+                <span class="mp-cal-marker mp-marker-active" aria-hidden="true"></span>
+                <span class="mp-sr-only">26 Nov 2026: Active</span>
+              </div>
+              <div class="mp-cal-day mp-cal-inactive" role="listitem" title="27 Nov 2026 — Inactive">
+                <span class="mp-cal-num">27</span>
+                <span class="mp-cal-marker mp-marker-inactive" aria-hidden="true"></span>
+                <span class="mp-sr-only">27 Nov 2026: Inactive</span>
+              </div>
+              <div class="mp-cal-day mp-cal-inactive" role="listitem" title="28 Nov 2026 — Inactive">
+                <span class="mp-cal-num">28</span>
+                <span class="mp-cal-marker mp-marker-inactive" aria-hidden="true"></span>
+                <span class="mp-sr-only">28 Nov 2026: Inactive</span>
+              </div>
+
+              <div class="mp-cal-day mp-cal-active" role="listitem" title="29 Nov 2026 — Active">
+                <span class="mp-cal-num">29</span>
+                <span class="mp-cal-marker mp-marker-active" aria-hidden="true"></span>
+                <span class="mp-sr-only">29 Nov 2026: Active</span>
+              </div>
+              <div class="mp-cal-day mp-cal-inactive" role="listitem" title="30 Nov 2026 — Inactive">
+                <span class="mp-cal-num">30</span>
+                <span class="mp-cal-marker mp-marker-inactive" aria-hidden="true"></span>
+                <span class="mp-sr-only">30 Nov 2026: Inactive</span>
+              </div>
+              <div class="mp-cal-day mp-cal-inactive" role="listitem" title="1 Dec 2026 — Inactive">
+                <span class="mp-cal-num">1 <span class="mp-cal-month">Dec</span></span>
+                <span class="mp-cal-marker mp-marker-inactive" aria-hidden="true"></span>
+                <span class="mp-sr-only">1 Dec 2026: Inactive</span>
+              </div>
+              <div class="mp-cal-day mp-cal-active" role="listitem" title="2 Dec 2026 — Active">
+                <span class="mp-cal-num">2</span>
+                <span class="mp-cal-marker mp-marker-active" aria-hidden="true"></span>
+                <span class="mp-sr-only">2 Dec 2026: Active</span>
+              </div>
+              <div class="mp-cal-day mp-cal-active" role="listitem" title="3 Dec 2026 — Active">
+                <span class="mp-cal-num">3</span>
+                <span class="mp-cal-marker mp-marker-active" aria-hidden="true"></span>
+                <span class="mp-sr-only">3 Dec 2026: Active</span>
+              </div>
+              <div class="mp-cal-day mp-cal-active" role="listitem" title="4 Dec 2026 — Active">
+                <span class="mp-cal-num">4</span>
+                <span class="mp-cal-marker mp-marker-active" aria-hidden="true"></span>
+                <span class="mp-sr-only">4 Dec 2026: Active</span>
+              </div>
+              <div class="mp-cal-day mp-cal-active" role="listitem" title="5 Dec 2026 — Active">
+                <span class="mp-cal-num">5</span>
+                <span class="mp-cal-marker mp-marker-active" aria-hidden="true"></span>
+                <span class="mp-sr-only">5 Dec 2026: Active</span>
+              </div>
+            </div>
+
+            <p class="mp-cal-legend">
+              <span class="mp-legend-item"><span class="mp-cal-marker mp-marker-active" aria-hidden="true"></span>Active</span>
+              <span class="mp-legend-item"><span class="mp-cal-marker mp-marker-inactive" aria-hidden="true"></span>Inactive</span>
+            </p>
+          </div>
+
+          <dl class="mp-activity-stats">
+            <div class="mp-activity-stat">
+              <dt>Current streak</dt>
+              <dd>4 days</dd>
+            </div>
+            <div class="mp-activity-stat">
+              <dt>Longest streak in these 14 days</dt>
+              <dd>5 days</dd>
+            </div>
+            <div class="mp-activity-stat">
+              <dt>Active days</dt>
+              <dd>10 of 14</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- 8. HOW THESE NUMBERS WORK -->
+      <section class="mp-panel mp-method-panel" aria-labelledby="mp-method-heading">
+        <details class="mp-disclosure">
+          <summary id="mp-method-heading" class="mp-summary mp-method-summary">How these numbers work</summary>
+          <div class="mp-disclosure-body">
+            <p class="mp-method-scope">
+              Covers the current semester through 5 Dec 2026, 6 PM IST unless a shorter period is shown.
+            </p>
+            <ul class="mp-method-list">
+              <li>Assignment completion = submitted required assignments ÷ released required assignments. Completed means submitted in this demo.</li>
+              <li>Question progress = distinct questions answered ÷ total questions.</li>
+              <li>On-time rate = on-time submissions ÷ all submissions.</li>
+              <li>Graded score = points earned ÷ possible points across graded assignments. Exclude pending and unsubmitted work. This is not a final course grade.</li>
+              <li>Practice accuracy = correct first attempts ÷ comparable questions attempted.</li>
+              <li>Change in percentage points = latest accuracy minus earlier accuracy.</li>
+              <li>Retry correction rate = corrected first matched retries ÷ attempted first matched retries (6 of 8 = 75%), while the segmented bar shows all 10 original mistakes (6 corrected, 2 still incorrect, 2 not retried).</li>
+              <li>The 10 original mistakes came from the earlier Linear Regression set. Follow-up attempts are excluded from both first-attempt sets.</li>
+              <li>An active day includes submitted work or completed practice. Count each IST date once. Exclude logins.</li>
+              <li>Round after aggregation. For a zero denominator, show a meaningful empty state.</li>
+              <li>Suppress comparisons when either period has fewer than 5 comparable questions. This is an illustrative threshold.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+    </section>
+    <!-- END InSync My Progress -->
+
+  </main>
+</body>
+</html>
